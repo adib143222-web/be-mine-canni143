@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Noor✨ 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; 
+            background: #ffdef2;
+            font-family: 'Quicksand', sans-serif; overflow: hidden; 
+        }
+
+        /* Premium Overlay */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #fff0f6 0%, #ffc1e3 100%);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 1000;
+            transition: all 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+        
+        /* Floating Heart Box Animation */
+        .heart-box {
+            width: 120px; height: 120px;
+            background-color: #ff4d6d;
+            position: relative;
+            transform: rotate(-45deg);
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.5);
+            cursor: pointer;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        .heart-box:before, .heart-box:after {
+            content: ""; width: 120px; height: 120px;
+            background-color: #ff4d6d; border-radius: 50%;
+            position: absolute;
+        }
+        .heart-box:before { top: -60px; left: 0; }
+        .heart-box:after { left: 60px; top: 0; }
+
+        @keyframes pulse {
+            0% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.1); }
+            100% { transform: rotate(-45deg) scale(1); }
+        }
+
+        .tap-text { 
+            margin-top: 80px; font-family: 'Dancing Script', cursive; 
+            font-size: 26px; color: #ad1457; font-weight: bold;
+            animation: fadeInOut 2s infinite;
+        }
+
+        @keyframes fadeInOut { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+        /* Main Container */
+        .container { 
+            text-align: center; background: rgba(255, 255, 255, 0.95); 
+            padding: 30px; border-radius: 40px; 
+            box-shadow: 0 20px 50px rgba(255, 77, 109, 0.3); 
+            width: 85%; max-width: 400px; z-index: 10; border: 1.5px solid rgba(255, 128, 171, 0.5);
+            display: none; transform: scale(0.8); transition: 0.8s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .media-box { 
+            width: 250px; height: 250px; margin: 0 auto 20px; 
+            border-radius: 25px; overflow: hidden; 
+            border: 4px solid #ff80ab; background: #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        img, video { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 32px; color: #d81b60; margin-bottom: 20px; }
+
+        .buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; align-items: center; min-height: 150px; }
+        
+        button { 
+            padding: 14px 32px; font-size: 18px; border: none; border-radius: 50px; 
+            cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+
+        #yesBtn { background: linear-gradient(45deg, #ff4d6d, #ff80ab); color: white; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+        #noBtn { background: #eee; color: #888; }
+        
+        .footer-msg { font-family: 'Dancing Script', cursive; font-size: 24px; color: #ad1457; margin-top: 15px; }
+
+        .bg-heart { position: absolute; color: rgba(255, 105, 180, 0.3); animation: float 6s ease-in infinite; z-index: 1; pointer-events: none; }
+        @keyframes float { 0% { transform: translateY(100vh) scale(0); opacity: 1; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="openHeart()">
+        <div class="heart-box"></div>
+        <div class="tap-text">A Special Gift for Noor✨<br>Tap to Unveil Your Surprise</div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainContainer">
+        <div class="media-box" id="mediaDisplay">
+            <video id="mainVideo" loop playsinline>
+                <source src="video_start.mp4" type="video/mp4">
+            </video>
+        </div>
+        <h1 id="question">Will you be my Valentine, Noor✨?💖</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="handleYes()">Yes</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function openHeart() {
+            const music = document.getElementById('bgMusic');
+            const video = document.getElementById('mainVideo');
+            const overlay = document.getElementById('overlay');
+            const container = document.getElementById('mainContainer');
+
+            music.play();
+            video.play();
+            
+            overlay.style.opacity = '0';
+            overlay.style.transform = 'scale(1.5)';
+            
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                container.style.display = 'block';
+                setTimeout(() => {
+                    container.style.transform = 'scale(1)';
+                }, 50);
+            }, 1000);
+        }
+
+        function createBgHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createBgHearts, 400);
+
+        let noCount = 0;
+        const noMessages = ["No", "Are you sure? 🥺", "Think again! 🙄", "Don't do this to me... 🙏"];
+
+        function handleNo() {
+            noCount++;
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const mediaDisplay = document.getElementById('mediaDisplay');
+
+            if (noCount === 1) {
+                mediaDisplay.innerHTML = `<video autoplay loop playsinline><source src="video2.mp4" type="video/mp4"></video>`;
+            } else if (noCount === 2) {
+                mediaDisplay.innerHTML = `<img src="cat.jpg3">`;
+            }
+
+            if (noCount < noMessages.length) {
+                noBtn.innerText = noMessages[noCount];
+            }
+
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 25) + "px";
+            yesBtn.style.padding = (currentSize / 1.5) + "px " + (currentSize) + "px";
+        }
+
+        function handleYes() {
+            const container = document.getElementById('mainContainer');
+            container.innerHTML = `
+                <h1 style="font-size: 35px;">I knew it, Noor✨ ❤️</h1>
+                <div class="media-box">
+                    <video autoplay loop playsinline>
+                        <source src="kiss.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="footer-msg">Happy Valentine's Day, My Love! 🌹</div>
+            `;
+            
+            for (let i = 0; i < 100; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-20px';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animation = `float ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
